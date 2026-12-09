@@ -1,0 +1,71 @@
+LUNCH BY EAR — EDITABLE LOCAL SITE
+
+Open this folder in Visual Studio Code.
+
+1. Open Terminal > New Terminal.
+2. Run: npm run dev
+3. Open http://127.0.0.1:4173/ in your browser or VS Code's browser preview.
+
+Requires Node.js 22.13 or newer with node:sqlite. No npm install is needed.
+If port 4173 is busy, use: npm run dev -- 4174
+
+EDIT
+  dist/site.css             Shared colours, typography and app controls
+  dist/guide-layout.css     Header, homepage, About and Contact layouts
+  dist/app.js               Pages and interactive controls
+  dist/practice.js          Homepage Mandarin player and phrase selector
+  dist/phrases.js           Common Mandarin phrases with pinyin and meaning
+  dist/data.js              Dishes and Chinese ordering text
+  dist/places.js            Restaurant names, addresses and listing sources
+  dist/kunshan-catalog.js   Dishes and restaurant listings beyond DKU
+  dist/food-photos.js       Credited dish photos and their licenses
+  dist/meal-details.js      Chinese descriptions and dietary evidence
+  dist/i18n.js              Language preference and content translations
+  dist/place-evidence.js    Sourced restaurant pin coordinates and photo credit
+  dist/shopping.js          Grocery and shopping listings and delivery links
+  dist/shopping.css         Shopping directory and delivery page layouts
+  dist/community.js        Student submission form and approved notes
+
+Save a file, then refresh the preview. Backend changes require restarting it.
+
+WHAT IS READY
+  43 dishes, English/Chinese/pinyin search, area, cuisine and dietary filters
+  Dated prices with solo totals, shared costs and under-15/25/40-yuan budget filters
+  Three labeled sample prices for trying the filters in Dishes
+  Five homepage kitchen mysteries, a playback waveform and four quick-play phrases
+  51 male Mandarin clips, slow playback and counter cards with one optional request
+  23 place listings across Kunshan, 11 sourced pins and Apple Maps/Amap links
+  7 grocery and shopping locations with bilingual search and map links
+  Lunch and grocery ordering links with copyable Chinese dish and store names
+  16 credited catalog photos, student photo submissions and expandable student notes
+  Local favourites and a picker that follows the current filters
+
+OFFLINE PHRASEBOOK
+  Open dist/phrasebook.html in a browser, or save it with the download link on
+  the homepage. One HTML file holds 11 phrases with written Chinese, pinyin,
+  English meanings and the audio. It works without the preview server.
+
+  The bundled ordering clips use Kokoro v1.1 Mandarin male voice zm_009.
+  Playback needs no speech service or model download. To regenerate clips on
+  macOS after editing the Chinese text, install the optional sherpa-onnx-node
+  package and unpack the Mandarin model referenced by the generator. Then run:
+
+    node scripts/generate-pronunciation.mjs /path/to/unpacked-model
+    npm run build
+
+CONTENT STILL TO COLLECT
+  Real student purchase records and food/storefront/menu photos must be submitted
+  and reviewed. No invented student purchases or photos are seeded in the site.
+  Unknown prices do not pass a numeric budget filter. Vegan/no-pork options need
+  branch-specific evidence before appearing as confirmed matches. The campus
+  photograph is credited campus context, not a photograph of a restaurant.
+
+See LOCAL-EDITOR.txt for review commands, photo handling and the planned
+five-student usability session. That real-world session has not been conducted.
+
+VERIFY
+  npm run check
+  npm run build
+
+The editable source includes a built Worker. Local student notes and browser
+preferences are kept separately.

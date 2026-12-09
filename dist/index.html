@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b49">
+<meta name="description" content="Hear how to order lunch in Mandarin. Explore dishes, restaurants and grocery stores across Kunshan, with maps and delivery links.">
+<title>Lunch by Ear · Lunch around Kunshan</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/leaflet.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="guide-layout.css">
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="community.css">
+<link rel="stylesheet" href="shopping.css">
+<script defer src="kunshan-catalog.js"></script>
+<script defer src="data.js"></script>
+<script defer src="places.js"></script>
+<script defer src="meal-details.js"></script>
+<script defer src="i18n.js"></script>
+<script defer src="preferences.js"></script>
+<script defer src="assets/vendor/leaflet.js"></script>
+<script defer src="place-evidence.js"></script>
+<script defer src="map.js"></script>
+<script defer src="food-photos.js"></script>
+<script defer src="community.js"></script>
+<script defer src="phrases.js"></script>
+<script defer src="practice.js"></script>
+<script defer src="shopping.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="mastinner wrap">
+    <a class="brand" href="#home" aria-label="Lunch by Ear home">
+      <img src="assets/mark.svg" alt="" width="34" height="34"><span>Lunch by Ear</span>
+    </a>
+    <nav id="primarynav" class="mastnav" aria-label="Main navigation">
+      <a data-nav="home" href="#home">Home</a>
+      <a data-nav="lunches" href="#lunches">Dishes</a>
+      <a data-nav="map" href="#map">Places &amp; Map</a>
+      <a data-nav="groceries" href="#groceries">Groceries</a>
+      <a data-nav="students" href="#students">Student Notes</a>
+      <a data-nav="saved" class="mobile-saved" href="#saved">Saved</a>
+    </nav>
+    <div class="masttools">
+      <a data-nav="saved" class="saved-link" href="#saved">Saved</a>
+      <button id="language" class="language-button" type="button">中文</button>
+      <button class="menutoggle" type="button" aria-controls="primarynav" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><div class="wrap loading">Opening the notebook…</div></main>
+<noscript><p class="wrap">Open the <a href="phrasebook.html">phrasebook</a> for written Mandarin, pinyin, and audio. <span lang="zh-CN">离线点单手册包含中文、拼音和语音。</span></p></noscript>
+<div id="map-player" class="map-player" hidden></div>
+<footer class="footer wrap">
+  <div>
+    <a class="footerbrand" href="#home">Lunch by Ear</a>
+    <p id="footer-description">A student guide to eating and shopping in Kunshan.</p>
+  </div>
+  <nav class="footerinfo" aria-label="Footer navigation">
+    <a data-nav="about" href="#about">About</a>
+    <a data-nav="contact" href="#contact">Contact</a>
+    <a data-nav="share" href="#share">Share your usual</a>
+  </nav>
+</footer>
+<dialog id="dialog"></dialog><div class="visually-hidden" id="announce" role="status"></div>
+</body></html>

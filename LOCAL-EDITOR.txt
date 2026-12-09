@@ -1,0 +1,98 @@
+LUNCH BY EAR — LOCAL EDITOR WORKFLOW
+
+This project runs locally. Changes and approvals here do not update a previously
+published website. The inbox database lives in .local/preview.sqlite and is not
+included in the portable source ZIP.
+
+START
+  npm run dev
+
+The preview applies the SQL migrations in drizzle/ in transactions. Restart the
+preview after changing backend code or adding a migration. The latest migration
+preserves old submissions and expands price records to include sharing counts.
+
+REVIEW REAL STUDENT SUBMISSIONS
+  node scripts/moderate.mjs list
+  node scripts/moderate.mjs show NOTE_ID
+
+Check the date paid, actual total price, number of people sharing, restaurant
+branch/address, dish link, and the accuracy of the student's tip. Price per person
+is calculated as total price divided by sharing count. Dish cards compare the
+latest recent purchase at each restaurant. Eating alone compares the full order
+total, and Sharing compares the per-person amount. The date, number of diners
+and restaurant stay visible. Historical prices are
+labelled as older after 90 days; approval is not a guarantee of today's price.
+
+If the note includes a photograph, inspect it before approval:
+  node scripts/moderate.mjs photo NOTE_ID /tmp/lunch-photo.jpg
+
+Open that exported file in an image viewer. Confirm that it is a real photograph
+of the submitted food, storefront or menu, has an appropriate credit, and that the
+contributor confirmed permission to publish it. Avoid publishing private details
+visible on receipts or unrelated people without appropriate permission.
+
+Approve only after those checks:
+  node scripts/moderate.mjs approve NOTE_ID
+
+The approved note immediately becomes available through the local Student notes
+page and may supply the linked dish's observed price and photograph. No account
+is needed for student submissions. Pending submissions and correction reports
+are never returned by the public feed. There are no sample student submissions.
+The optional sample-price toggle in Dishes uses separate fictional prices for
+demonstrating the budget controls. It does not write to the inbox.
+
+To remove a note from the public feed without deleting it:
+  node scripts/moderate.mjs archive NOTE_ID
+
+CORRECTIONS
+  node scripts/moderate.mjs reports
+  node scripts/moderate.mjs show REPORT_ID
+
+Check the reported change. Correct dist/places.js or dist/data.js as appropriate,
+or archive an outdated recommendation. Mark the report resolved only afterward:
+  node scripts/moderate.mjs resolve REPORT_ID
+
+The report itself is not a public review. There is no public approval endpoint;
+the local editor CLI is required to publish a submission.
+
+DRAFTS
+The recommendation form keeps the current draft on the student's device. The
+Download draft button exports a JSON copy, including an optional resized photo.
+Following a different meal's submission link starts a prefilled new draft; an
+existing different draft is retained under localStorage key
+lunch-by-ear.recommendation.v2.previous. Submitted photos are resized in the
+browser and re-encoded without their original embedded metadata.
+
+CHECKS
+  npm run check
+  node scripts/check-community.mjs
+  npm run build
+
+FIVE-STUDENT USABILITY SESSION — PLANNED, NOT YET CONDUCTED
+
+Recruit five students and ask each for their preferred language and an example
+lunch budget. Use real approved recommendations if available. Do not seed invented
+prices, photos, or testimonials to make the task appear successful.
+
+Give each student this task without explaining the interface:
+  "Find a lunch within your budget, locate the shop, and show how you would order
+   it. Then save it so you can find it again tomorrow."
+
+Observe and record separately for each participant:
+  1. Can they find and understand the language switch?
+  2. Can they set a budget and distinguish dated prices from unknown prices?
+  3. Do they understand the portion size and the per-person calculation?
+  4. Can they identify the correct branch and open directions?
+  5. Can they hear/copy the order and explain the pronunciation source?
+  6. Can they save and recover a favorite?
+  7. Can they report a changed price or location?
+
+Record time to the first plausible choice, wrong turns, points of hesitation,
+whether they completed each step without help, and their exact comments. Ask:
+  "What information was missing when you made your choice?"
+  "What would make you trust or doubt this recommendation?"
+
+If the approved feed is empty, record that as a data gap rather than a completed
+budget-finding task. Summarize recurring problems after all five sessions and
+prioritize the change that removes the most frequent obstacle. No real student
+usability testing has been performed by the automated checks.
